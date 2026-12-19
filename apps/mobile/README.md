@@ -23,6 +23,10 @@ pnpm install
 pnpm --filter @nomorenag/mobile android   # builds the dev client, installs it, starts Metro
 ```
 
+No phone to hand? Use the emulator instead: in Android Studio, Device Manager, start a virtual phone (for example _Medium Phone_), then run the same command. If the app shows a blank screen, run `adb reverse tcp:8081 tcp:8081` and reopen it.
+
+The debug build asks for the **nearby devices / local network** permission on Android 17. That comes from React Native's debug library, so it can reach Metro. Release builds don't ask for it.
+
 After the first install you only need Metro: `pnpm --filter @nomorenag/mobile start`, then open the app on the phone.
 
 ## Scripts
