@@ -1,0 +1,51 @@
+{
+  "name": "@nomorenag/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "rm -rf dist && swc src -d dist --strip-leading-paths --config-file .swcrc --ignore '**/*.spec.ts'",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "node --conditions=@nomorenag/source --env-file=.env --watch-path=src --require @swc-node/register --require ./src/instrumentation.ts src/main.ts",
+    "start": "node --require ./dist/instrumentation.js dist/main.js",
+    "test": "vitest run --project unit",
+    "test:int": "vitest run --project integration",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --conditions=@nomorenag/source --env-file-if-exists=.env --require @swc-node/register src/db/migrate.cli.ts",
+    "db:check-drift": "drizzle-kit generate && git diff --exit-code -- drizzle && test -z \"$(git status --porcelain -- drizzle)\""
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-fastify": "^12.6.3",
+    "@nomorenag/contracts": "workspace:*",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.84.1",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
+    "@opentelemetry/resources": "^3.1.2",
+    "@opentelemetry/sdk-node": "^0.302.0",
+    "@opentelemetry/semantic-conventions": "^1.45.0",
+    "drizzle-orm": "^0.45.4",
+    "nestjs-pino": "^5.3.2",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.6.3",
+    "@swc-node/register": "^1.12.1",
+    "@swc/cli": "^0.8.2",
+    "@swc/core": "^1.16.30",
+    "@testcontainers/postgresql": "^12.2.2",
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "pino-pretty": "^13.2.0",
+    "typescript": "~6.0.3",
+    "unplugin-swc": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}
