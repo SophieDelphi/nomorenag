@@ -8,10 +8,10 @@ pre-commit:
   parallel: true
   commands:
     format:
-      glob: '*.{ts,mts,mjs,json,md,yml,yaml}'
+      glob: '*.{ts,tsx,mts,mjs,json,md,yml,yaml}'
       run: pnpm exec prettier --check {staged_files}
     lint:
-      glob: '*.{ts,mts,mjs}'
+      glob: '*.{ts,tsx,mts,mjs}'
       run: pnpm exec eslint --max-warnings=0 {staged_files}
 
 pre-push:

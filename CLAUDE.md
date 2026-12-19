@@ -9,7 +9,7 @@ Portfolio project, built to production standards, with near-zero running cost. S
 | Path                 | What                                                                                                            |
 | -------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `apps/api`           | NestJS 12 on Fastify, Postgres via Drizzle, pino, OpenTelemetry. CommonJS (see ADR-0001).                       |
-| `apps/mobile`        | Expo / React Native (not started)                                                                               |
+| `apps/mobile`        | Expo SDK 58 / React Native, Android only, dev build. See `apps/mobile/README.md`.                               |
 | `packages/contracts` | zod schemas shared by api and mobile. Source is consumed directly via the `@nomorenag/source` export condition. |
 | `docs/adr`           | Architecture decision records. Read before changing anything they cover.                                        |
 
