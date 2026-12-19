@@ -29,6 +29,14 @@ The debug build asks for the **nearby devices / local network** permission on An
 
 After the first install you only need Metro: `pnpm --filter @nomorenag/mobile start`, then open the app on the phone.
 
+## Install from CI (no Mac needed)
+
+Every PR and every push to `main` builds a debug APK of the development build (arm64).
+
+1. On the PR, open **Checks**, then the **ci** run, and download **nomorenag-debug-apk** under _Artifacts_.
+2. Unzip it and open `app-debug.apk` on the phone (allow "install unknown apps" for your browser or file manager when asked).
+3. It opens the dev launcher. Start Metro on the Mac (`pnpm --filter @nomorenag/mobile start`) on the same Wi-Fi and pick the server, or scan the QR code Metro prints.
+
 ## Scripts
 
 | Script        | What                                                                       |
