@@ -9,10 +9,10 @@ pre-commit:
   commands:
     format:
       glob: '*.{ts,tsx,mts,mjs,json,md,yml,yaml}'
-      run: pnpm exec prettier --check {staged_files}
+      run: pnpm exec oxfmt --check --no-error-on-unmatched-pattern {staged_files}
     lint:
       glob: '*.{ts,tsx,mts,mjs}'
-      run: pnpm exec eslint --max-warnings=0 {staged_files}
+      run: pnpm exec oxlint --deny-warnings {staged_files}
 
 pre-push:
   commands:

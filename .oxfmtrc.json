@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    "**/dist",
+    "**/coverage",
+    "apps/api/drizzle/meta",
+    "apps/mobile/android",
+    "apps/mobile/ios",
+    "apps/mobile/.expo",
+    "apps/mobile/expo-env.d.ts"
+  ]
+}
