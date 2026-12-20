@@ -61,6 +61,9 @@ The active plan is the **"NoNag v1 plan"** doc in claude.ai (Docs artifact, slug
 ### How each task ends
 
 - One task = one branch = one PR, aiming for under about 400 changed lines (lockfile excluded).
+- **Branch from an up-to-date `main`; the PR targets `main`.** Don't stack PRs on other unmerged branches unless Dan asks for parallel work.
+- If `main` moves while a PR is open, update the branch (merge `main` in, run `pnpm verify`, push) before calling it ready. Dan should only need to press Merge.
+- Large tasks may land in small iterations, each ending in a check-in Dan can review in about 5 minutes: what changed, how to check it, and a screenshot or short recording.
 - PR description: **what changed**, **how to check it** (the doc's "What you check" column), and a **screenshot or recording from the phone** (or the Android emulator) when anything is visible.
 - Then **stop for Dan's review**. The next task starts only after the PR is merged.
 - A dev-only debug screen grows with the tasks, so work with no UI of its own can still be shown on the phone.
