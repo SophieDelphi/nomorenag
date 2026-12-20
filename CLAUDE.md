@@ -4,26 +4,36 @@ Two people agree on a task. The AI asks the questions that kind of task needs, b
 
 Portfolio project, built to production standards, with near-zero running cost. Solo maintainer.
 
+**v1 scope:** the Android app only, with everything on the phones. Telegram, AI questions and the backend come after v1 (see Current plan).
+
 ## Repo layout
 
 | Path                 | What                                                                                                            |
 | -------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `apps/api`           | NestJS 12 on Fastify, Postgres via Drizzle, pino, OpenTelemetry. CommonJS (see ADR-0001).                       |
-| `apps/mobile`        | Expo / React Native (not started)                                                                               |
+| `apps/api`           | **Parked for v1.** NestJS 12 on Fastify, Postgres via Drizzle, pino, OpenTelemetry. CommonJS (see ADR-0001).    |
+| `apps/mobile`        | Expo SDK 58 / React Native, Android only, dev build. See `apps/mobile/README.md`.                               |
 | `packages/contracts` | zod schemas shared by api and mobile. Source is consumed directly via the `@nomorenag/source` export condition. |
 | `docs/adr`           | Architecture decision records. Read before changing anything they cover.                                        |
 
 ## Commands
 
 ```bash
-pnpm install
+pnpm install                  # also installs the lefthook git hooks
+pnpm verify                   # format, lint, typecheck, build, unit tests — run before every commit
+pnpm test:int                 # integration tests (Testcontainers; needs Docker)
+
+# mobile (v1)
+pnpm --filter @nomorenag/mobile android   # build + install the dev client on a phone or emulator
+pnpm --filter @nomorenag/mobile start     # Metro only, once the dev client is installed
+
+# api (parked)
 pnpm infra:up                 # Postgres 17 + Jaeger
 pnpm db:migrate               # apply migrations to local DB
 pnpm dev                      # api on :3000 (watch mode)
-pnpm verify                   # format, lint, typecheck, build, unit tests — run before every commit
-pnpm test:int                 # integration tests (Testcontainers; needs Docker)
 pnpm db:generate --name <x>   # after editing apps/api/src/db/schema.ts
 ```
+
+Commit hooks (lefthook): pre-commit runs Prettier and ESLint on staged files, commit-msg runs commitlint, pre-push runs typecheck and unit tests. `pnpm commit` opens a guided Conventional Commit prompt.
 
 ## Rules
 
@@ -39,6 +49,18 @@ pnpm db:generate --name <x>   # after editing apps/api/src/db/schema.ts
 - **Commits:** Conventional Commits (`feat(api): …`, `fix(contracts): …`). Small PRs, one concern each.
 - **New architectural decisions** get an ADR in `docs/adr/` (copy `0000-template.md`).
 
-## Current plan
+## Current plan: No More Nag v1 (phone-only)
 
-Week-by-week plan: see `docs/plan.md`. Work only on the current week's items unless asked.
+The active plan is the **"NoNag v1 plan"** doc in claude.ai (Docs artifact, slug `0f870ef3-3063-411b-b86e-832a481c290f`). Read it with the Claude Docs tools; it is not in the repo.
+
+- v1 is a local-first Android app: on-device SQLite, 3D tiles, phone-to-phone sync. No backend.
+- `apps/api` and `docs/plan.md` (the backend plan) are **parked**. Don't work on them unless asked.
+- The plan has **28 numbered tasks** in 8 milestones. **"Task N" means task N in that doc's task table**, not `docs/plan.md`. Work only on the task you're given.
+- Design source files from Dan (`HANDOFF.md`, `example-task.json`, `intake-templates.json`) are summarised in the doc.
+
+### How each task ends
+
+- One task = one branch = one PR, aiming for under about 400 changed lines (lockfile excluded).
+- PR description: **what changed**, **how to check it** (the doc's "What you check" column), and a **screenshot or recording from the phone** (or the Android emulator) when anything is visible.
+- Then **stop for Dan's review**. The next task starts only after the PR is merged.
+- A dev-only debug screen grows with the tasks, so work with no UI of its own can still be shown on the phone.
