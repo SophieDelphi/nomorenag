@@ -1,5 +1,5 @@
 import Constants from 'expo-constants';
-import { Redirect, Stack } from 'expo-router';
+import { Link, Redirect, Stack } from 'expo-router';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 type Row = readonly [label: string, value: string];
@@ -36,6 +36,12 @@ export default function DebugScreen() {
             <Text style={styles.value}>{value}</Text>
           </View>
         ))}
+      </View>
+      <Text style={styles.heading}>Tools</Text>
+      <View style={styles.card}>
+        <Link href="/debug-3d" style={styles.row}>
+          <Text style={styles.label}>3D test run (task 4) →</Text>
+        </Link>
       </View>
     </ScrollView>
   );
