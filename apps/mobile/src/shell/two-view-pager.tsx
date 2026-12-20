@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import PagerView from 'react-native-pager-view';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { DebugButton } from '@/debug/debug-button';
 import { CreateView } from '@/views/create-view';
 import { PathView } from '@/views/path-view';
 
@@ -46,6 +47,7 @@ export function TwoViewPager() {
           </View>
         ))}
       </PagerView>
+      <DebugButton />
     </SafeAreaView>
   );
 }
