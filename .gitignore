@@ -17,5 +17,5 @@ coverage/
 # Claude Code local settings
 .claude/settings.local.json
 
-# Expo (apps/mobile, later)
+# Expo (apps/mobile also has its own .gitignore)
 .expo/
