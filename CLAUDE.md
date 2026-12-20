@@ -33,12 +33,12 @@ pnpm dev                      # api on :3000 (watch mode)
 pnpm db:generate --name <x>   # after editing apps/api/src/db/schema.ts
 ```
 
-Commit hooks (lefthook): pre-commit runs Prettier and ESLint on staged files, commit-msg runs commitlint, pre-push runs typecheck and unit tests. `pnpm commit` opens a guided Conventional Commit prompt.
+Commit hooks (lefthook): pre-commit runs oxfmt and oxlint on staged files, commit-msg runs commitlint, pre-push runs typecheck and unit tests. `pnpm commit` opens a guided Conventional Commit prompt.
 
 ## Rules
 
 - **Run `pnpm verify` and `pnpm test:int` before saying work is done.** Paste failures; don't summarize them away.
-- **Fix the root cause.** No `eslint-disable`, `@ts-expect-error`, `.skip`, or retries-until-green without a comment explaining why and a linked issue.
+- **Fix the root cause.** No `oxlint-disable` / `eslint-disable`, `@ts-expect-error`, `.skip`, or retries-until-green without a comment explaining why and a linked issue.
 - **Migrations:** change `schema.ts`, then `pnpm db:generate --name <what_changed>`. Never hand-edit or delete a migration that has been committed. Add a new one.
 - **DB is the source of truth.** Chat channels and push notifications are mirrors, written through the transactional outbox (ADR-0003). Never send a message inside a request handler.
 - **Constraints live in Postgres** (CHECK, UNIQUE, FK) as well as in code. Integration tests prove them.
