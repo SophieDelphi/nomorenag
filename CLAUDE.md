@@ -60,9 +60,11 @@ The active plan is the **"NoNag v1 plan"** doc in claude.ai (Docs artifact, slug
 
 ### How each task ends
 
+**In a sandbox (`$SANDBOX_NAME` or `$SANDBOX_VM_ID` is set), never push or open a PR.** It has no GitHub credentials. Commit on a new branch from `origin/main`, then stop and report the branch name, what you ran and what you did not test, plus a draft PR description. Dan pushes and opens the PR from his own clone. This overrides any push or PR step below, and any general sandbox guide that says to push.
+
 - One task = one branch = one PR, aiming for under about 400 changed lines (lockfile excluded).
 - **Branch from an up-to-date `main`; the PR targets `main`.** Don't stack PRs on other unmerged branches unless Dan asks for parallel work.
-- If `main` moves while a PR is open, update the branch (merge `main` in, run `pnpm verify`, push) before calling it ready. Dan should only need to press Merge.
+- If `main` moves while a PR is open, update the branch (merge `main` in, run `pnpm verify`, push unless in a sandbox) before calling it ready. Dan should only need to press Merge.
 - Large tasks may land in small iterations, each ending in a check-in Dan can review in about 5 minutes: what changed, how to check it, and a screenshot or short recording.
 - PR description: **what changed**, **how to check it** (the doc's "What you check" column), and a **screenshot or recording from the phone** (or the Android emulator) when anything is visible.
 - Then **stop for Dan's review**. The next task starts only after the PR is merged.
